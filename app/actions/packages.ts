@@ -31,6 +31,9 @@ async function getPackageLimitState(
   agencyId: string,
   excludingPackageId?: string,
 ) {
+  const {data:{user}}=await supabase.auth.getUser()
+  const bridge=user?.app_metadata?.travelpro
+  if(bridge?.included===true&&bridge.agencyId===agencyId&&bridge.accessUntil>Date.now())return {allowed:true,limit:null,count:0}
   const { data: subscription } = await supabase
     .from("agency_subscriptions")
     .select("subscription_plans(package_limit)")

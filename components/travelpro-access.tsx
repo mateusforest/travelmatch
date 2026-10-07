@@ -1,0 +1,4 @@
+'use client'
+import {useEffect,useState} from 'react'
+import {createSupabaseBrowserClient} from '@/lib/supabase/client'
+export function TravelProAccess(){const [active,setActive]=useState(false);useEffect(()=>{let mounted=true;const db=createSupabaseBrowserClient();db?.auth.getUser().then(({data:{user}})=>{const t=user?.app_metadata?.travelpro;if(mounted)setActive(t?.included===true&&t.accessUntil>Date.now())});return()=>{mounted=false}},[]);if(!active)return null;return <div style={{padding:'12px 18px',marginBottom:20,border:'1px solid #b8e4d7',borderRadius:12,background:'#edfaf5',color:'#13554d',fontSize:13,display:'flex',gap:16,flexWrap:'wrap',justifyContent:'space-between'}}><span>Acesso incluído no TravelPro · créditos de IA preservados</span><a href="https://www.usetravelpro.com/agencia.html" style={{fontWeight:600}}>Voltar ao TravelPro ↗</a></div>}

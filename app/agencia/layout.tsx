@@ -1,3 +1,4 @@
+import { TravelProAccess } from '@/components/travelpro-access'
 import type { Metadata } from "next"
 import { AgenciaShell } from "@/components/agencia/agencia-shell"
 
@@ -12,5 +13,5 @@ export default function AgenciaLayout({
 }: {
   children: React.ReactNode
 }) {
-  return <AgenciaShell>{children}</AgenciaShell>
+  return <AgenciaShell><TravelProAccess />{children}</AgenciaShell>
 }
