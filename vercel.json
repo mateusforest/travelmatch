@@ -5,6 +5,10 @@
   "outputDirectory": "atenda-output",
   "rewrites": [
     {
+      "source": "/",
+      "destination": "https://atenda-amber.vercel.app/index.html"
+    },
+    {
       "source": "/:path*",
       "destination": "https://atenda-amber.vercel.app/:path*"
     }
