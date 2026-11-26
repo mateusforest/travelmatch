@@ -1,0 +1,12 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "mkdir -p atenda-output && echo Atenda > atenda-output/health.txt",
+  "outputDirectory": "atenda-output",
+  "rewrites": [
+    {
+      "source": "/:path*",
+      "destination": "https://atenda-amber.vercel.app/:path*"
+    }
+  ]
+}
